@@ -1,0 +1,8 @@
+# Exclude Wind raw price/market-cap data files & large intermediate JSON caches
+**/data/*.xlsx
+**/data/wind_*.csv
+**/data/analysis*.json
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
