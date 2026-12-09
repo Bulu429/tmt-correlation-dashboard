@@ -101,6 +101,7 @@
   th.sortable .s-ico { font-size: 10px; margin-left: 3px; color: #94a3b8; }
   th.sortable.sort-active { color: var(--primary); background: #eff6ff; }
   th.sortable.sort-active .s-ico { color: var(--primary); }
+  .tag-warn { background:#fee2e2; color:#991b1b; padding:2px 6px; border-radius:999px; font-size:11px; font-weight:600; }
 </style>
 </head>
 <body>
@@ -128,6 +129,7 @@
     <button class="tab-btn" data-tab="t8">8. 市值加权 vs 等权对比（龙头视角）</button>
     <button class="tab-btn" data-tab="t9">9. 时间维度与涨幅回吐检验</button>
     <button class="tab-btn" data-tab="t10">10. 典型案例周K复盘（6大场景）</button>
+    <button class="tab-btn" data-tab="t11">11. 时变有效性时间轴（2023–2026）</button>
   </div>
 
   <!-- TAB 0: EXECUTIVE SUMMARY -->
@@ -246,6 +248,7 @@
           <tr><td><b>Tab 8 · 市值加权 vs 等权</b></td><td>按机构龙头视角（动态市值加权）重算后，哪些结论变了、哪些稳健？</td><td>对比大龙头与中小盘分化、核验机构实盘口径</td><td><button class="jump-btn" onclick="switchTab('t8')">打开 Tab 8</button></td></tr>
           <tr><td><b>Tab 9 · 时间维度与涨幅回吐</b></td><td>硬科技结束下跌并反弹后，避险上涨的资产回吐了多少涨幅？</td><td>判断对冲收益能否落袋为安、避免一日游跷跷板</td><td><button class="jump-btn" onclick="switchTab('t9')">打开 Tab 9</button></td></tr>
           <tr><td><b>Tab 10 · 典型案例周K复盘</b></td><td>3个不回吐 + 3个大幅回吐的真实波段双栏周K对比图</td><td>直观复盘历史实盘节奏，区分真防御与一日游陷阱</td><td><button class="jump-btn" onclick="switchTab('t10')">打开 Tab 10</button></td></tr>
+          <tr><td><b>Tab 11 · 时变有效性时间轴</b></td><td>2023–2026 26周滚动相关 + 8个半年度演进热力图，排查过时/新晋规律</td><td>识别“4年常青” vs “近年增强” vs “近年失效”的对冲资产</td><td><button class="jump-btn" onclick="switchTab('t11')">打开 Tab 11</button></td></tr>
         </tbody>
       </table>
     </div>
@@ -570,6 +573,28 @@
         <button class="pill" data-kcase="ALL" style="margin-left:auto;border-color:#1e40af;color:#1e40af;font-weight:600;">全部 6 个案例平铺</button>
       </div>
       <div id="t10-stage"></div>
+    </div>
+  </section>
+
+  <!-- TAB 11 -->
+  <section id="t11" class="panel">
+    <div class="card">
+      <h2>2023–2026 时变有效性检验：哪些对冲「4年常青」、哪些「以前有效最近失效」？</h2>
+      <div class="callout">
+        <b>如何排查“过时规律”？</b>把 4 年切成连续 <b>26 周滚动窗口</b> 与 <b>8 个半年度（2023H1 → 2026H2）</b>：越往下（绿色区 r &lt; -0.30）说明当期对冲硬科技越有效；如果某行业前两年很绿、近两年变白或变红，说明它的对冲属性正在<b>衰减失效</b>。
+      </div>
+      <img src="timeline_rolling26w_corr.png" style="width:100%;max-width:1180px;border:1px solid #e2e8f0;border-radius:8px;margin-bottom:14px;" alt="26W Rolling Correlation">
+      <div class="filter-bar">
+        <button class="pill active" data-t11m="corr">半年度 · 去全A残差相关性（青绿=有效负相关）</button>
+        <button class="pill" data-t11m="down">半年度 · 硬科技跌&gt;2%周平均收益（红=逆势收涨）</button>
+      </div>
+      <div class="hm-wrap" id="t11-hm-box"></div>
+    </div>
+
+    <div class="card">
+      <h2>2023–2026 相对硬科技全景比值时间轴（叠加 W1–W10 历次硬科技大跌阴影）</h2>
+      <p class="desc">观察每次淡红阴影（硬科技大跌期）中各曲线是否明显抬升，以及阴影结束后曲线是稳住还是迅速回落。</p>
+      <img src="timeline_2023_2026_rs_vs_hard.png" style="width:100%;max-width:1180px;border:1px solid #e2e8f0;border-radius:8px;" alt="Relative Strength Timeline">
     </div>
   </section>
 </div>
@@ -1015,6 +1040,45 @@ document.querySelectorAll('[data-kcase]').forEach(b => b.addEventListener('click
   renderT10(b.dataset.kcase);
 }));
 renderT10('W3');
+
+
+// TAB 11: Time-Varying Timeline
+const T11_DATA = {"halves": ["2023H1", "2023H2", "2024H1", "2024H2", "2025H1", "2025H2", "2026H1", "2026H2"], "down_counts": {"2023H1": 4, "2023H2": 9, "2024H1": 11, "2024H2": 9, "2025H1": 7, "2025H2": 6, "2026H1": 3, "2026H2": 11}, "rows": [{"code": "801780.SI", "name": "银行", "kind": "非TMT行业", "hy_corr": {"2023H1": -0.54, "2023H2": -0.61, "2024H1": -0.5, "2024H2": -0.46, "2025H1": -0.38, "2025H2": -0.45, "2026H1": -0.52, "2026H2": -0.65}, "hy_down": {"2023H1": 0.87, "2023H2": -0.09, "2024H1": 0.95, "2024H2": -1.22, "2025H1": -0.63, "2025H2": 1.08, "2026H1": 1.23, "2026H2": 2.21}, "early_corr": -0.53, "late_corr": -0.5, "delta_corr": 0.03, "early_down": 0.13, "late_down": 0.97, "tag": "常青稳定有效", "tag_cls": "stab-4"}, {"code": "000922.CSI", "name": "中证红利", "kind": "风格宽基", "hy_corr": {"2023H1": -0.61, "2023H2": -0.66, "2024H1": -0.61, "2024H2": -0.73, "2025H1": -0.67, "2025H2": -0.74, "2026H1": -0.73, "2026H2": -0.79}, "hy_down": {"2023H1": 1.05, "2023H2": -0.2, "2024H1": 0.34, "2024H2": -1.57, "2025H1": -0.48, "2025H2": -0.07, "2026H1": -0.99, "2026H2": 1.31}, "early_corr": -0.65, "late_corr": -0.73, "delta_corr": -0.08, "early_down": -0.09, "late_down": -0.06, "tag": "常青稳定有效", "tag_cls": "stab-4"}, {"code": "801950.SI", "name": "煤炭", "kind": "非TMT行业", "hy_corr": {"2023H1": -0.5, "2023H2": 0.19, "2024H1": -0.29, "2024H2": -0.72, "2025H1": -0.69, "2025H2": -0.49, "2026H1": -0.59, "2026H2": -0.43}, "hy_down": {"2023H1": 0.1, "2023H2": 0.28, "2024H1": 0.81, "2024H2": -2.18, "2025H1": -0.93, "2025H2": 0.4, "2026H1": 0.23, "2026H2": 1.34}, "early_corr": -0.33, "late_corr": -0.55, "delta_corr": -0.22, "early_down": -0.25, "late_down": 0.26, "tag": "近年显著增强", "tag_cls": "stab-3"}, {"code": "801120.SI", "name": "食品饮料", "kind": "非TMT行业", "hy_corr": {"2023H1": -0.44, "2023H2": -0.49, "2024H1": -0.42, "2024H2": -0.72, "2025H1": -0.22, "2025H2": -0.48, "2026H1": -0.49, "2026H2": -0.81}, "hy_down": {"2023H1": 0.66, "2023H2": -0.59, "2024H1": -2.18, "2024H2": -2.76, "2025H1": -1.04, "2025H2": 0.36, "2026H1": 0.45, "2026H2": 1.94}, "early_corr": -0.52, "late_corr": -0.5, "delta_corr": 0.02, "early_down": -1.22, "late_down": 0.43, "tag": "常青稳定有效", "tag_cls": "stab-4"}, {"code": "801170.SI", "name": "交通运输", "kind": "非TMT行业", "hy_corr": {"2023H1": -0.41, "2023H2": -0.48, "2024H1": -0.65, "2024H2": -0.8, "2025H1": -0.46, "2025H2": -0.68, "2026H1": -0.61, "2026H2": -0.84}, "hy_down": {"2023H1": -0.61, "2023H2": -0.72, "2024H1": -0.5, "2024H2": -1.35, "2025H1": -0.97, "2025H2": -0.18, "2026H1": -0.57, "2026H2": 0.74}, "early_corr": -0.58, "late_corr": -0.65, "delta_corr": -0.06, "early_down": -0.8, "late_down": -0.24, "tag": "常青稳定有效", "tag_cls": "stab-4"}, {"code": "801960.SI", "name": "石油石化", "kind": "非TMT行业", "hy_corr": {"2023H1": -0.34, "2023H2": -0.05, "2024H1": -0.46, "2024H2": -0.49, "2025H1": -0.5, "2025H2": -0.59, "2026H1": -0.47, "2026H2": -0.62}, "hy_down": {"2023H1": 0.0, "2023H2": -0.47, "2024H1": -0.06, "2024H2": -2.16, "2025H1": -1.01, "2025H2": 0.03, "2026H1": 0.43, "2026H2": 1.07}, "early_corr": -0.34, "late_corr": -0.54, "delta_corr": -0.21, "early_down": -0.67, "late_down": 0.13, "tag": "近年显著增强", "tag_cls": "stab-3"}, {"code": "801160.SI", "name": "公用事业", "kind": "非TMT行业", "hy_corr": {"2023H1": -0.16, "2023H2": 0.27, "2024H1": -0.26, "2024H2": -0.62, "2025H1": -0.51, "2025H2": -0.58, "2026H1": -0.46, "2026H2": -0.79}, "hy_down": {"2023H1": -0.15, "2023H2": -1.23, "2024H1": 0.41, "2024H2": -1.36, "2025H1": -1.11, "2025H2": -0.26, "2026H1": 0.41, "2026H2": 0.2}, "early_corr": -0.19, "late_corr": -0.58, "delta_corr": -0.39, "early_down": -0.58, "late_down": -0.19, "tag": "近年显著增强", "tag_cls": "stab-3"}, {"code": "801110.SI", "name": "家用电器", "kind": "非TMT行业", "hy_corr": {"2023H1": -0.15, "2023H2": -0.36, "2024H1": -0.46, "2024H2": -0.32, "2025H1": -0.19, "2025H2": -0.12, "2026H1": -0.5, "2026H2": -0.78}, "hy_down": {"2023H1": -0.69, "2023H2": -0.88, "2024H1": -0.28, "2024H2": -1.26, "2025H1": -0.92, "2025H2": -0.8, "2026H1": -1.67, "2026H2": 0.53}, "early_corr": -0.32, "late_corr": -0.4, "delta_corr": -0.08, "early_down": -0.78, "late_down": -0.72, "tag": "中等偏稳", "tag_cls": "stab-low"}, {"code": "801040.SI", "name": "钢铁", "kind": "非TMT行业", "hy_corr": {"2023H1": -0.17, "2023H2": -0.62, "2024H1": -0.68, "2024H2": -0.72, "2025H1": -0.43, "2025H2": -0.68, "2026H1": -0.5, "2026H2": -0.87}, "hy_down": {"2023H1": -1.22, "2023H2": -0.47, "2024H1": -1.47, "2024H2": -1.48, "2025H1": -1.73, "2025H2": -0.82, "2026H1": -5.73, "2026H2": -0.64}, "early_corr": -0.55, "late_corr": -0.62, "delta_corr": -0.07, "early_down": -1.16, "late_down": -2.23, "tag": "常青稳定有效", "tag_cls": "stab-4"}, {"code": "801790.SI", "name": "非银金融", "kind": "非TMT行业", "hy_corr": {"2023H1": -0.67, "2023H2": -0.61, "2024H1": -0.17, "2024H2": -0.56, "2025H1": -0.28, "2025H2": -0.2, "2026H1": -0.19, "2026H2": -0.82}, "hy_down": {"2023H1": 0.97, "2023H2": -0.5, "2024H1": -1.82, "2024H2": -2.0, "2025H1": -3.58, "2025H2": -1.2, "2026H1": -1.9, "2026H2": 0.11}, "early_corr": -0.5, "late_corr": -0.37, "delta_corr": 0.13, "early_down": -0.84, "late_down": -1.64, "tag": "常青稳定有效", "tag_cls": "stab-4"}, {"code": "801010.SI", "name": "农林牧渔", "kind": "非TMT行业", "hy_corr": {"2023H1": -0.26, "2023H2": -0.33, "2024H1": -0.2, "2024H2": -0.61, "2025H1": -0.18, "2025H2": -0.52, "2026H1": -0.63, "2026H2": -0.64}, "hy_down": {"2023H1": -1.67, "2023H2": -0.66, "2024H1": -2.44, "2024H2": -2.73, "2025H1": -0.63, "2025H2": -0.4, "2026H1": -1.43, "2026H2": 0.32}, "early_corr": -0.35, "late_corr": -0.49, "delta_corr": -0.14, "early_down": -1.88, "late_down": -0.54, "tag": "常青稳定有效", "tag_cls": "stab-4"}, {"code": "801150.SI", "name": "医药生物", "kind": "非TMT行业", "hy_corr": {"2023H1": 0.13, "2023H2": -0.18, "2024H1": -0.12, "2024H2": -0.41, "2025H1": -0.46, "2025H2": -0.27, "2026H1": -0.44, "2026H2": -0.36}, "hy_down": {"2023H1": -1.12, "2023H2": -0.89, "2024H1": -3.6, "2024H2": -2.57, "2025H1": -1.79, "2025H2": -1.0, "2026H1": -1.8, "2026H2": -0.6}, "early_corr": -0.14, "late_corr": -0.38, "delta_corr": -0.24, "early_down": -2.04, "late_down": -1.3, "tag": "近年显著增强", "tag_cls": "stab-3"}, {"code": "801050.SI", "name": "有色金属", "kind": "非TMT行业", "hy_corr": {"2023H1": 0.12, "2023H2": 0.21, "2024H1": -0.48, "2024H2": -0.04, "2025H1": -0.26, "2025H2": -0.47, "2026H1": -0.24, "2026H2": -0.27}, "hy_down": {"2023H1": -2.89, "2023H2": -1.5, "2024H1": -1.81, "2024H2": -2.06, "2025H1": -1.55, "2025H2": -0.12, "2026H1": -8.6, "2026H2": -3.27}, "early_corr": -0.05, "late_corr": -0.31, "delta_corr": -0.26, "early_down": -2.07, "late_down": -3.38, "tag": "中等偏稳", "tag_cls": "stab-low"}, {"code": "M4", "name": "M4 AI 应用与政企软件", "kind": "TMT内部", "hy_corr": {"2023H1": 0.42, "2023H2": 0.66, "2024H1": 0.69, "2024H2": 0.52, "2025H1": 0.05, "2025H2": 0.17, "2026H1": -0.3, "2026H2": -0.34}, "hy_down": {"2023H1": -2.64, "2023H2": -3.72, "2024H1": -6.34, "2024H2": -2.04, "2025H1": -6.28, "2025H2": -2.37, "2026H1": -4.38, "2026H2": -2.17}, "early_corr": 0.57, "late_corr": -0.1, "delta_corr": -0.68, "early_down": -3.68, "late_down": -3.8, "tag": "中等偏稳", "tag_cls": "stab-low"}, {"code": "M5", "name": "M5 互联网金融 / 券商 IT", "kind": "TMT内部", "hy_corr": {"2023H1": -0.02, "2023H2": -0.3, "2024H1": 0.55, "2024H2": -0.39, "2025H1": 0.03, "2025H2": 0.25, "2026H1": 0.02, "2026H2": -0.61}, "hy_down": {"2023H1": -2.41, "2023H2": -0.34, "2024H1": -4.97, "2024H2": -1.74, "2025H1": -6.05, "2025H2": -4.98, "2026H1": -2.6, "2026H2": -2.76}, "early_corr": -0.04, "late_corr": -0.08, "delta_corr": -0.04, "early_down": -2.36, "late_down": -4.1, "tag": "中等偏稳", "tag_cls": "stab-low"}]};
+function t11CellCorr(v) {
+  if (v == null) return '<td>-</td>';
+  if (v >= 0) {
+    const t = Math.min(1, v / 0.50);
+    return `<td style="background:rgb(255,${Math.round(245-t*155)},${Math.round(245-t*165)});color:${t>0.6?'#fff':'#0f172a'};">${v>0?'+':''}${v.toFixed(2)}</td>`;
+  }
+  const t = Math.min(1, Math.abs(v) / 0.70);
+  return `<td style="background:rgb(${Math.round(240-t*215)},${Math.round(253-t*125)},${Math.round(250-t*130)});color:${t>0.55?'#fff':'#0f172a'};">${v.toFixed(2)}</td>`;
+}
+function t11CellDown(v) {
+  if (v == null) return '<td>-</td>';
+  if (v > 0) {
+    const t = Math.min(1, v / 3.0);
+    return `<td style="background:rgb(255,${Math.round(242-t*140)},${Math.round(242-t*150)});color:${t>0.65?'#fff':'#991b1b'};font-weight:600;">+${v.toFixed(2)}%</td>`;
+  }
+  const t = Math.min(1, Math.abs(v) / 4.5);
+  return `<td style="background:rgb(${Math.round(240-t*170)},${Math.round(250-t*90)},${Math.round(245-t*90)});color:${t>0.65?'#fff':'#0f172a'};">${v.toFixed(2)}%</td>`;
+}
+function renderT11(mode) {
+  const hs = T11_DATA.halves;
+  const hdrs = hs.map(h => `<th>${h}<br><span style="font-weight:400;font-size:10px;color:#64748b;">(${T11_DATA.down_counts[h]}跌周)</span></th>`).join('');
+  let html = `<table class="hm-table" style="width:100%;"><thead><tr><th class="row-hdr">行业 / 阵营</th>${hdrs}<th>前2年(23-24)</th><th>近2年(25-26)</th><th>漂移诊断</th></tr></thead><tbody>`;
+  T11_DATA.rows.forEach(r => {
+    const cells = hs.map(h => mode === 'corr' ? t11CellCorr(r.hy_corr[h]) : t11CellDown(r.hy_down[h])).join('');
+    const eVal = mode === 'corr' ? (r.early_corr > 0 ? '+' : '') + r.early_corr.toFixed(2) : (r.early_down > 0 ? '+' : '') + r.early_down.toFixed(2) + '%';
+    const lVal = mode === 'corr' ? (r.late_corr > 0 ? '+' : '') + r.late_corr.toFixed(2) : (r.late_down > 0 ? '+' : '') + r.late_down.toFixed(2) + '%';
+    html += `<tr><th class="row-hdr"><b>${r.name}</b> <span style="color:#64748b;font-size:10px;">${r.code}</span></th>${cells}<td class="num">${eVal}</td><td class="num"><b>${lVal}</b></td><td><span class="${r.tag_cls}">${r.tag}</span></td></tr>`;
+  });
+  document.getElementById('t11-hm-box').innerHTML = html + '</tbody></table>';
+}
+document.querySelectorAll('[data-t11m]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-t11m]').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); renderT11(b.dataset.t11m);
+}));
+renderT11('corr');
 
 </script>
 </body>
