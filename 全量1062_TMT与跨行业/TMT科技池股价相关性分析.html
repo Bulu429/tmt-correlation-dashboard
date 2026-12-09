@@ -127,6 +127,7 @@
     <button class="tab-btn" data-tab="t7">7. 硬科技回调情景检验（跌&gt;2%）</button>
     <button class="tab-btn" data-tab="t8">8. 市值加权 vs 等权对比（龙头视角）</button>
     <button class="tab-btn" data-tab="t9">9. 时间维度与涨幅回吐检验</button>
+    <button class="tab-btn" data-tab="t10">10. 典型案例周K复盘（6大场景）</button>
   </div>
 
   <!-- TAB 0: EXECUTIVE SUMMARY -->
@@ -225,6 +226,7 @@
         </div>
         <div class="jump-bar">
           <button class="jump-btn" onclick="switchTab('t9')">→ Tab 9：时间维度回吐与10大波段复盘</button>
+          <button class="jump-btn" onclick="switchTab('t10')">→ Tab 10：6大典型案例周K图</button>
         </div>
       </div>
     </div>
@@ -243,6 +245,7 @@
           <tr><td><b>Tab 7 · 回调情景检验（跌&gt;2%）</b></td><td>硬科技周跌 &gt;2% / 温和回调 / 纯风格切换 / 2026 年内，谁真收红？</td><td>检验左尾胜率、区分系统性大跌 vs 纯风格切换</td><td><button class="jump-btn" onclick="switchTab('t7')">打开 Tab 7</button></td></tr>
           <tr><td><b>Tab 8 · 市值加权 vs 等权</b></td><td>按机构龙头视角（动态市值加权）重算后，哪些结论变了、哪些稳健？</td><td>对比大龙头与中小盘分化、核验机构实盘口径</td><td><button class="jump-btn" onclick="switchTab('t8')">打开 Tab 8</button></td></tr>
           <tr><td><b>Tab 9 · 时间维度与涨幅回吐</b></td><td>硬科技结束下跌并反弹后，避险上涨的资产回吐了多少涨幅？</td><td>判断对冲收益能否落袋为安、避免一日游跷跷板</td><td><button class="jump-btn" onclick="switchTab('t9')">打开 Tab 9</button></td></tr>
+          <tr><td><b>Tab 10 · 典型案例周K复盘</b></td><td>3个不回吐 + 3个大幅回吐的真实波段双栏周K对比图</td><td>直观复盘历史实盘节奏，区分真防御与一日游陷阱</td><td><button class="jump-btn" onclick="switchTab('t10')">打开 Tab 10</button></td></tr>
         </tbody>
       </table>
     </div>
@@ -549,6 +552,24 @@
           <tbody id="t9-waves-body"></tbody>
         </table>
       </div>
+    </div>
+  </section>
+
+  <!-- TAB 10 -->
+  <section id="t10" class="panel">
+    <div class="card">
+      <h2>典型波段案例周K对比复盘（红涨绿跌 · 淡红背景=硬科技下跌期，淡绿背景=硬科技反弹期）</h2>
+      <p class="desc">精选 3 个「真防御不回吐」案例（🟢）与 3 个「大幅回吐陷阱」案例（🔴），直观对比硬科技与对冲板块的周K节奏。点击按钮切换案例，或点击「全部平铺」一次浏览 6 张图。</p>
+      <div class="filter-bar">
+        <button class="pill active" data-kcase="W3">🟢 不回吐案例 1：W3</button>
+        <button class="pill " data-kcase="W7">🟢 不回吐案例 2：W7</button>
+        <button class="pill " data-kcase="W9">🟢 不回吐案例 3：W9</button>
+        <button class="pill " data-kcase="W1">🔴 回吐陷阱 1：W1</button>
+        <button class="pill " data-kcase="W8">🔴 回吐陷阱 2：W8</button>
+        <button class="pill " data-kcase="W2">🔴 回吐陷阱 3：W2</button>
+        <button class="pill" data-kcase="ALL" style="margin-left:auto;border-color:#1e40af;color:#1e40af;font-weight:600;">全部 6 个案例平铺</button>
+      </div>
+      <div id="t10-stage"></div>
     </div>
   </section>
 </div>
@@ -969,6 +990,31 @@ document.getElementById('t9-waves-body').innerHTML = T9_DATA.waves.map(w => `
     <td class="num">${fWaveCell(w.sectors['M4'])}</td>
   </tr>
 `).join('');
+
+
+// TAB 10: Case Study K-line Charts
+const T10_CASES = [{"wid": "W3", "kind": "retain", "badge": "不回吐案例 1", "title": "W3 · 2023-11 至 2024-03：雪球/微盘流动性危机 → 春季修复", "img": "case_kline_W3.png", "takeaway": "硬科技暴跌 -34.6% → 反弹 +32.6%。煤炭跌期 +10.0%、反弹期续涨 +5.9%（净 +16.5%）；银行跌期 +3.6%、反弹期续涨 +3.8%（净 +7.5%）。高股息成为险资与长钱增量底仓，彻底不回吐。", "down_period": "2023-11-17 → 2024-02-02", "reb_period": "2024-02-02 → 2024-03-22", "hard_down": -34.6, "hard_reb": 32.6, "p_lbl": "煤炭", "p_d": 10.0, "p_r": 5.9, "s_lbl": "银行", "s_d": 3.6, "s_r": 3.8, "c_lbl": "食品饮料(对比)", "c_d": -14.9, "c_r": 11.9}, {"wid": "W7", "kind": "retain", "badge": "不回吐案例 2", "title": "W7 · 2025-02 至 2025-07：关税扰动调整 → 温和修复（银行续涨 vs 食饮全吐）", "img": "case_kline_W7.png", "takeaway": "硬科技跌 -12.9% → 反弹 +16.0%。银行跌期 +3.8% → 反弹期大涨 +12.6%（净 +16.9%）；红利跌期 +2.4% → 反弹期 +3.2%（净 +5.6%）。但同期食品饮料跌期 +5.4% 后反弹期倒跌 -6.9%（回吐 127%）。", "down_period": "2025-02-21 → 2025-04-18", "reb_period": "2025-04-18 → 2025-07-11", "hard_down": -12.9, "hard_reb": 16.0, "p_lbl": "银行", "p_d": 3.8, "p_r": 12.6, "s_lbl": "中证红利", "s_d": 2.4, "s_r": 3.2, "c_lbl": "食品饮料(回吐127%)", "c_d": 5.4, "c_r": -6.9}, {"wid": "W9", "kind": "retain", "badge": "不回吐案例 3", "title": "W9 · 2026-06 至 2026-09：2026 盛夏硬科技主跌浪 → 秋季反抽", "img": "case_kline_W9.png", "takeaway": "硬科技 5 周暴跌 -34.9% → 7 周反弹 +28.5%。煤炭（+12.9% → +2.7%，净 +16.0%）与银行（+9.4% → +0.9%，净 +10.3%）稳稳守住利润；食品饮料跌期大涨 +12.3% 但反弹期回吐 -6.8%（吐 55%）。", "down_period": "2026-06-26 → 2026-07-31", "reb_period": "2026-07-31 → 2026-09-18", "hard_down": -34.9, "hard_reb": 28.5, "p_lbl": "煤炭", "p_d": 12.9, "p_r": 2.7, "s_lbl": "银行", "s_d": 9.4, "s_r": 0.9, "c_lbl": "食品饮料(回吐55%)", "c_d": 12.3, "c_r": -6.8}, {"wid": "W1", "kind": "giveback", "badge": "回吐陷阱 1", "title": "W1 · 2023-04 至 2023-07：中特估短线见顶 → AI 光模块主升浪（集体全吐）", "img": "case_kline_W1.png", "takeaway": "硬科技跌 -15.6% → 反攻 +17.0%。2023 上半年是存量博弈 + AI 首发主升浪，跌期收红的银行(+4.6%)、红利(+3.3%)、煤炭(+2.5%)在硬科技反攻时全被抽血倒亏，完整波段净收益全为负。", "down_period": "2023-04-14 → 2023-05-12", "reb_period": "2023-05-12 → 2023-07-14", "hard_down": -15.6, "hard_reb": 17.0, "p_lbl": "银行(回吐140%)", "p_d": 4.6, "p_r": -6.4, "s_lbl": "中证红利(回吐193%)", "s_d": 3.3, "s_r": -6.4, "c_lbl": "煤炭(回吐317%)", "c_d": 2.5, "c_r": -7.9}, {"wid": "W8", "kind": "giveback", "badge": "回吐陷阱 2", "title": "W8 · 2025-10 至 2026-02：年底银行避险 → 跨年硬科技猛攻 +36%（银行吐光）", "img": "case_kline_W8.png", "takeaway": "硬科技跌 -12.3% → 跨年猛涨 +36.0%。强如银行在跌期大涨 +8.1% 后，面对硬科技单边暴力反攻同样被抽血倒跌 -8.7%（回吐 107%）；同期煤炭因商品周期独立支撑继续涨 +4.7% 未回吐。", "down_period": "2025-10-03 → 2025-11-21", "reb_period": "2025-11-21 → 2026-02-13", "hard_down": -12.3, "hard_reb": 36.0, "p_lbl": "银行(回吐107%)", "p_d": 8.1, "p_r": -8.7, "s_lbl": "煤炭(不回吐+12.2%)", "s_d": 7.2, "s_r": 4.7, "c_lbl": "中证红利(+3.8%)", "c_d": 1.7, "c_r": 2.0}, {"wid": "W2", "kind": "giveback", "badge": "回吐陷阱 3", "title": "W2 · 2023-07 至 2023-11：非银政策脉冲“一日游” → 硬科技反弹后吐 82%", "img": "case_kline_W2.png", "takeaway": "硬科技跌 -18.8% → 反弹 +17.5%。7 月底政策催化下非银逆势涨 +5.2%（全场唯一红），但缺乏持续盈利支撑，硬科技企稳反弹后非银倒跌 -4.3%（回吐 82%），印证非银只适合做短线切换。", "down_period": "2023-07-14 → 2023-08-25", "reb_period": "2023-08-25 → 2023-11-17", "hard_down": -18.8, "hard_reb": 17.5, "p_lbl": "非银金融(回吐82%)", "p_d": 5.2, "p_r": -4.3, "s_lbl": "银行(-3.5%)", "s_d": -0.0, "s_r": -3.5, "c_lbl": "煤炭(后程+11.1%)", "c_d": -5.9, "c_r": 11.1}];
+function renderT10Card(c) {
+  const bBg = c.kind === 'retain' ? '#dcfce7;color:#166534' : '#fee2e2;color:#991b1b';
+  return `<div style="border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;margin-bottom:16px;background:#fff;">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+      <div><span style="padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:${bBg};margin-right:8px;">${c.badge}</span><b style="font-size:14.5px;">${c.title}</b></div>
+      <span style="font-size:11.5px;color:#64748b;">下跌：${c.down_period} ｜ 反弹：${c.reb_period}</span>
+    </div>
+    <div class="callout" style="margin-bottom:10px;">${c.takeaway}</div>
+    <img src="${c.img}" style="width:100%;max-width:1180px;border:1px solid #e2e8f0;border-radius:8px;" alt="${c.title}">
+  </div>`;
+}
+function renderT10(wid) {
+  const list = wid === 'ALL' ? T10_CASES : T10_CASES.filter(x => x.wid === wid);
+  document.getElementById('t10-stage').innerHTML = list.map(renderT10Card).join('');
+}
+document.querySelectorAll('[data-kcase]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-kcase]').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  renderT10(b.dataset.kcase);
+}));
+renderT10('W3');
 
 </script>
 </body>
